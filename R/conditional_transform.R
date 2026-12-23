@@ -1,6 +1,6 @@
 #' conditional_transform
 #'
-#' A function to perform conditional transformations of the x/y raw data.
+#' A function to perform conditional transformations of the x/y data. Works with raw and fixation data.
 #' The function takes the dataframe and performs a single axis flip based on the values specified in the cond_column.
 #' The primary use of this function is to correct or normalise the data when counterbalancing stimulus placement within experiments (e.g., having a target stimulus appear on the left and right equally often)
 #' The screen width and height in pixels can be set using tracker_properties_set().
@@ -44,7 +44,7 @@ conditional_transform <- function(data, flip = c("x", "y"), cond_column, cond_va
     stop("screen resolution is smaller than the greatest value of x. Please check data or update default values of screen resolution")
   }
   if (the$eyetracker_properties$screen_height_pixels < max(data$y, na.rm = TRUE)) {
-    stop("screen resolution is smaller than the greatest value of x. Please check data or update default values of screen resolution")
+    stop("screen resolution is smaller than the greatest value of y. Please check data or update default values of screen resolution")
   }
 
   #perform main action
