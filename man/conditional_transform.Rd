@@ -27,7 +27,7 @@ conditional_transform(
 a dataframe of the equivalent format as the input data
 }
 \description{
-A function to perform conditional transformations of the x/y raw data.
+A function to perform conditional transformations of the x/y data. Works with raw and fixation data.
 The function takes the dataframe and performs a single axis flip based on the values specified in the cond_column.
 The primary use of this function is to correct or normalise the data when counterbalancing stimulus placement within experiments (e.g., having a target stimulus appear on the left and right equally often)
 The screen width and height in pixels can be set using tracker_properties_set().
